@@ -4,5 +4,5 @@ import zigar from 'rollup-plugin-zigar';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), zigar() ],
+  plugins: [react(), zigar({ embedWASM: true })],
 })

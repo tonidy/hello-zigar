@@ -9,6 +9,7 @@ import { useCallback } from 'react'
 function App() {
   const [count, setCount] = useState(0)
   const [digests, setDigests] = useState([])
+
   const onChange = useCallback(async (evt) => {
     const files = evt.target.files;
     if (files && files.length > 0) {
@@ -16,8 +17,7 @@ function App() {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         const buffer = await file.arrayBuffer();
-        const { string } = sha1(buffer);
-        results.push({ name: file.name, sha1: string });
+        results.push({ name: file.name, sha1: sha1(buffer) });
       }
       setDigests(results);
     } else {
@@ -42,20 +42,20 @@ function App() {
           <>
             <h2>SHA1 Digests:</h2>
             <table className="digest-table">
-          <thead>
-            <tr>
-              <th>File Name</th>
-              <th>SHA1</th>
-            </tr>
-          </thead>
-          <tbody>
-            {digests.map((d, i) => (
-              <tr key={i}>
-                <td>{d.name}</td>
-                <td>{d.sha1}</td>
-              </tr>
-            ))}
-          </tbody>
+              <thead>
+                <tr>
+                  <th>File Name</th>
+                  <th>SHA1</th>
+                </tr>
+              </thead>
+              <tbody>
+                {digests.map((d, i) => (
+                  <tr key={i}>
+                    <td>{d.name}</td>
+                    <td>{d.sha1}</td>
+                  </tr>
+                ))}
+              </tbody>
             </table>
           </>
         )}
